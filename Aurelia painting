@@ -1,0 +1,614 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Menu, X, Phone, Mail, MapPin, ChevronDown, Star, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+const navItems = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Services", href: "#services" },
+  { name: "Portfolio", href: "#portfolio" },
+  { name: "Process", href: "#process" },
+  { name: "Testimonials", href: "#testimonials" },
+  { name: "Contact", href: "#contact" },
+];
+
+const services = [
+  {
+    title: "Premium Residential Painting",
+    description: "From modern interiors to full-home transformations, we deliver flawless finishes and refined detail that elevate your lifestyle.",
+    image: "https://images.unsplash.com/photo-1562663474-6cbb3eaa4d14?w=800&q=80",
+  },
+  {
+    title: "Luxury Interior Finishes",
+    description: "Specialising in feature walls, textures, venetian plaster, and bespoke finishes designed to make a statement.",
+    image: "https://images.unsplash.com/photo-1615529328331-f8917597711f?w=800&q=80",
+  },
+  {
+    title: "Exterior Painting",
+    description: "High-performance products and expert application to protect and beautify your home for years to come.",
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80",
+  },
+  {
+    title: "Commercial Projects",
+    description: "Professional results with minimal disruption — ideal for offices, retail, strata, and commercial buildings seeking a premium aesthetic.",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+  },
+  {
+    title: "Colour Consultation",
+    description: "Expert guidance to help you choose tones that complement your architecture and enhance the mood of your space.",
+    image: "https://images.unsplash.com/photo-1525909002-1b05e0c869d8?w=800&q=80",
+  },
+];
+
+const portfolio = [
+  { image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80", title: "Modern Residence", category: "Residential" },
+  { image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80", title: "Luxury Interior", category: "Interior" },
+  { image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80", title: "Heritage Restoration", category: "Exterior" },
+  { image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80", title: "Boutique Office", category: "Commercial" },
+  { image: "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=800&q=80", title: "Penthouse Suite", category: "Residential" },
+  { image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80", title: "Feature Wall", category: "Interior" },
+];
+
+const process = [
+  { step: "01", title: "Consultation & Vision", description: "We take the time to understand your needs, style, and goals." },
+  { step: "02", title: "Detailed Preparation", description: "Flawless finishes begin with meticulous surface preparation." },
+  { step: "03", title: "Precision Painting", description: "Premium products, advanced techniques, and a steady hand." },
+  { step: "04", title: "Final Inspection", description: "We review every detail to ensure perfection." },
+  { step: "05", title: "After-Care Guidance", description: "We leave you with a clean space and simple care recommendations." },
+];
+
+const testimonials = [
+  { quote: "Aurelia Painting transformed our home beyond expectation. The attention to detail was extraordinary.", author: "Sarah L." },
+  { quote: "Professional, reliable, and the finish is flawless. Easily the best painters we've ever worked with.", author: "Mark & Olivia" },
+  { quote: "Their craftsmanship is on another level — truly luxurious results.", author: "Daniel K." },
+];
+
+const values = [
+  { title: "Craftsmanship", description: "We honour the art of painting with precision, passion, and pride." },
+  { title: "Integrity", description: "Transparent, honest service from consultation to completion." },
+  { title: "Detail", description: "Luxury lives in the details; we refuse to cut corners." },
+  { title: "Beauty", description: "Every space deserves to look and feel extraordinary." },
+  { title: "Professionalism", description: "Reliable, respectful, and committed to your satisfaction." },
+];
+
+export default function Home() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+      
+      const sections = navItems.map(item => item.href.slice(1));
+      for (const section of sections.reverse()) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 150) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+    
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#FDFBF7]">
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "bg-[#FDFBF7]/95 backdrop-blur-md shadow-sm" : "bg-transparent"}`}>
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20">
+            <a href="#home" className="font-serif text-2xl tracking-wide text-[#1A1A1A]">
+              <span className="font-light">AURELIA</span>
+              <span className="text-[#C9A962] ml-1">.</span>
+            </a>
+            
+            <div className="hidden lg:flex items-center gap-8">
+              {navItems.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className={`font-display text-sm tracking-widest uppercase transition-colors ${activeSection === item.href.slice(1) ? "text-[#C9A962]" : "text-[#1A1A1A]/70 hover:text-[#C9A962]"}`}
+                >
+                  {item.name}
+                </a>
+              ))}
+            </div>
+            
+            <div className="hidden lg:block">
+              <a href="#contact">
+                <Button className="bg-[#1A1A1A] hover:bg-[#C9A962] text-white font-display text-sm tracking-wider px-6 transition-all duration-300">
+                  Request Quote
+                </Button>
+              </a>
+            </div>
+            
+            <button className="lg:hidden text-[#1A1A1A]" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+        
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="lg:hidden bg-[#FDFBF7] border-t border-[#E8E4DC]"
+          >
+            <div className="px-6 py-8 space-y-4">
+              {navItems.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="block font-display text-sm tracking-widest uppercase text-[#1A1A1A]/70 hover:text-[#C9A962] py-2"
+                >
+                  {item.name}
+                </a>
+              ))}
+              <a href="#contact" onClick={() => setIsMenuOpen(false)}>
+                <Button className="w-full bg-[#1A1A1A] hover:bg-[#C9A962] text-white font-display text-sm tracking-wider mt-4">
+                  Request Quote
+                </Button>
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </nav>
+
+      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#1A1A1A] via-[#2A2A2A] to-[#1A1A1A]" />
+          <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80')", backgroundSize: "cover", backgroundPosition: "center" }} />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] via-transparent to-[#1A1A1A]/50" />
+        </div>
+        
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#C9A962]/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[#C9A962]/5 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          >
+            <p className="font-display text-[#C9A962] text-sm tracking-[0.3em] uppercase mb-6">Aurelia Painting</p>
+            <h1 className="font-serif text-5xl sm:text-6xl lg:text-8xl text-white leading-none mb-8">
+              Luxury Painting,
+              <br />
+              <span className="italic font-light">Redefined.</span>
+            </h1>
+            <p className="font-display text-lg sm:text-xl text-white/70 max-w-2xl mx-auto mb-12 leading-relaxed font-light">
+              Where craftsmanship meets artistry — delivering refined finishes for homes and spaces that deserve nothing less than exceptional.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="#contact">
+                <Button className="bg-[#C9A962] hover:bg-[#B89952] text-[#1A1A1A] font-display text-sm tracking-wider px-8 py-6 transition-all duration-300">
+                  Request a Quote
+                </Button>
+              </a>
+              <a href="#portfolio">
+                <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 font-display text-sm tracking-wider px-8 py-6 transition-all duration-300">
+                  View Portfolio
+                </Button>
+              </a>
+            </div>
+          </motion.div>
+        </div>
+        
+        <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 hover:text-[#C9A962] transition-colors cursor-pointer">
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <ChevronDown size={32} />
+          </motion.div>
+        </a>
+      </section>
+
+      <section className="py-24 bg-[#FDFBF7]">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid md:grid-cols-3 gap-12 text-center">
+            <div className="group">
+              <div className="w-16 h-px bg-[#C9A962] mx-auto mb-6 group-hover:w-24 transition-all duration-500" />
+              <p className="font-display text-[#1A1A1A]/60 text-sm tracking-widest uppercase">Every Stroke</p>
+              <p className="font-serif text-2xl text-[#1A1A1A] mt-2 italic">Intentional</p>
+            </div>
+            <div className="group">
+              <div className="w-16 h-px bg-[#C9A962] mx-auto mb-6 group-hover:w-24 transition-all duration-500" />
+              <p className="font-display text-[#1A1A1A]/60 text-sm tracking-widest uppercase">Every Finish</p>
+              <p className="font-serif text-2xl text-[#1A1A1A] mt-2 italic">Perfected</p>
+            </div>
+            <div className="group">
+              <div className="w-16 h-px bg-[#C9A962] mx-auto mb-6 group-hover:w-24 transition-all duration-500" />
+              <p className="font-display text-[#1A1A1A]/60 text-sm tracking-widest uppercase">Every Project</p>
+              <p className="font-serif text-2xl text-[#1A1A1A] mt-2 italic">Exceptional</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="py-32 bg-[#F5F3EE]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <p className="font-display text-[#C9A962] text-sm tracking-[0.3em] uppercase mb-4">About Aurelia</p>
+              <h2 className="font-serif text-4xl lg:text-5xl text-[#1A1A1A] leading-tight mb-8">
+                Where Precision
+                <br />
+                <span className="italic font-light">Meets Elegance</span>
+              </h2>
+              <div className="space-y-6 font-display text-[#1A1A1A]/70 leading-relaxed">
+                <p>
+                  Aurelia Painting was founded on a simple belief — <span className="text-[#1A1A1A] font-medium">luxury is created through detail.</span>
+                </p>
+                <p>
+                  With years of professional experience across residential and commercial projects, our team brings a rare combination of artistry, technical skill, and craftsmanship to every surface we touch.
+                </p>
+                <p>
+                  We take pride in delivering an experience that is as seamless as the finish itself. From preparation to clean-up, our standard is nothing short of excellence.
+                </p>
+              </div>
+              
+              <div className="mt-12 grid grid-cols-2 gap-6">
+                {[
+                  "Premium-grade finishes",
+                  "Exceptional professionalism",
+                  "High-end detail work",
+                  "Pride & integrity",
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-[#C9A962] rounded-full" />
+                    <span className="font-display text-sm text-[#1A1A1A]">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative"
+            >
+              <div className="relative">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80"
+                  alt="Luxury interior"
+                  className="w-full h-[600px] object-cover"
+                />
+                <div className="absolute -bottom-8 -left-8 bg-[#1A1A1A] p-8 max-w-xs">
+                  <p className="font-serif text-4xl text-[#C9A962] mb-2">10+</p>
+                  <p className="font-display text-white/70 text-sm tracking-wider uppercase">Years of Excellence</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-32 bg-[#1A1A1A]">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <p className="font-display text-[#C9A962] text-sm tracking-[0.3em] uppercase mb-4">Our Vision</p>
+            <h2 className="font-serif text-3xl lg:text-4xl text-white max-w-3xl mx-auto leading-relaxed">
+              To elevate everyday spaces into <span className="italic text-[#C9A962]">timeless works of art</span> through refined craftsmanship and dedication to excellence.
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-5 gap-8 mt-20">
+            {values.map((value, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="text-center group"
+              >
+                <div className="w-12 h-px bg-[#C9A962]/30 mx-auto mb-6 group-hover:bg-[#C9A962] group-hover:w-16 transition-all duration-500" />
+                <h3 className="font-serif text-xl text-white mb-3">{value.title}</h3>
+                <p className="font-display text-white/50 text-sm leading-relaxed">{value.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="py-32 bg-[#FDFBF7]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <p className="font-display text-[#C9A962] text-sm tracking-[0.3em] uppercase mb-4">Our Services</p>
+            <h2 className="font-serif text-4xl lg:text-5xl text-[#1A1A1A]">
+              Premium Painting
+              <br />
+              <span className="italic font-light">Solutions</span>
+            </h2>
+          </div>
+          
+          <div className="space-y-24">
+            {services.map((service, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                className={`grid lg:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? "lg:flex-row-reverse" : ""}`}
+              >
+                <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                  <div className="relative overflow-hidden group">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-[#1A1A1A]/20 group-hover:bg-transparent transition-colors duration-500" />
+                  </div>
+                </div>
+                <div className={i % 2 === 1 ? "lg:order-1" : ""}>
+                  <span className="font-display text-[#C9A962] text-sm tracking-[0.3em]">0{i + 1}</span>
+                  <h3 className="font-serif text-3xl lg:text-4xl text-[#1A1A1A] mt-4 mb-6">{service.title}</h3>
+                  <p className="font-display text-[#1A1A1A]/70 leading-relaxed text-lg">{service.description}</p>
+                  <div className="mt-8">
+                    <a href="#contact" className="inline-flex items-center gap-2 font-display text-sm tracking-wider text-[#1A1A1A] hover:text-[#C9A962] transition-colors group">
+                      Learn More
+                      <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" className="py-32 bg-[#1A1A1A]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <p className="font-display text-[#C9A962] text-sm tracking-[0.3em] uppercase mb-4">Portfolio</p>
+            <h2 className="font-serif text-4xl lg:text-5xl text-white">
+              A Showcase of Our
+              <br />
+              <span className="italic font-light">Finest Work</span>
+            </h2>
+            <p className="font-display text-white/60 mt-6 max-w-2xl mx-auto">
+              From architectural homes to boutique commercial projects, explore our gallery of completed transformations.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {portfolio.map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="group relative overflow-hidden cursor-pointer"
+              >
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                  <p className="font-display text-[#C9A962] text-xs tracking-[0.2em] uppercase">{item.category}</p>
+                  <h3 className="font-serif text-xl text-white mt-1">{item.title}</h3>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="process" className="py-32 bg-[#F5F3EE]">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <p className="font-display text-[#C9A962] text-sm tracking-[0.3em] uppercase mb-4">Our Process</p>
+            <h2 className="font-serif text-4xl lg:text-5xl text-[#1A1A1A]">
+              How We Deliver
+              <br />
+              <span className="italic font-light">Excellence</span>
+            </h2>
+          </div>
+          
+          <div className="relative">
+            <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-[#E8E4DC]" />
+            
+            <div className="space-y-16">
+              {process.map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                  className={`grid lg:grid-cols-2 gap-8 items-center ${i % 2 === 1 ? "" : "lg:text-right"}`}
+                >
+                  <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                    <span className="font-serif text-6xl text-[#C9A962]/20">{item.step}</span>
+                    <h3 className="font-serif text-2xl text-[#1A1A1A] -mt-4">{item.title}</h3>
+                    <p className="font-display text-[#1A1A1A]/70 mt-4">{item.description}</p>
+                  </div>
+                  <div className={`hidden lg:flex justify-center ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                    <div className="w-4 h-4 bg-[#C9A962] rounded-full relative z-10" />
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials" className="py-32 bg-[#FDFBF7]">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <p className="font-display text-[#C9A962] text-sm tracking-[0.3em] uppercase mb-4">Testimonials</p>
+            <h2 className="font-serif text-4xl lg:text-5xl text-[#1A1A1A]">
+              What Our Clients
+              <br />
+              <span className="italic font-light">Say</span>
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.15 }}
+                className="bg-white p-10 relative group"
+              >
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#C9A962] to-[#E5D4A1] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+                <div className="flex gap-1 mb-6">
+                  {[...Array(5)].map((_, j) => (
+                    <Star key={j} size={16} className="fill-[#C9A962] text-[#C9A962]" />
+                  ))}
+                </div>
+                <p className="font-serif text-lg text-[#1A1A1A] italic leading-relaxed mb-8">
+                  "{testimonial.quote}"
+                </p>
+                <p className="font-display text-sm text-[#1A1A1A]/60 tracking-wider">— {testimonial.author}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="py-32 bg-[#1A1A1A]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-16">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <p className="font-display text-[#C9A962] text-sm tracking-[0.3em] uppercase mb-4">Contact Us</p>
+              <h2 className="font-serif text-4xl lg:text-5xl text-white leading-tight mb-8">
+                Let's Bring Your
+                <br />
+                <span className="italic font-light">Vision to Life</span>
+              </h2>
+              <p className="font-display text-white/60 leading-relaxed mb-12">
+                Whether you're refreshing a single room or transforming an entire property, Aurelia Painting is here to deliver exceptional results.
+              </p>
+              
+              <div className="space-y-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-[#C9A962]/10 flex items-center justify-center">
+                    <Phone size={20} className="text-[#C9A962]" />
+                  </div>
+                  <div>
+                    <p className="font-display text-white/40 text-sm tracking-wider uppercase">Phone</p>
+                    <p className="font-display text-white">0000 000 000</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-[#C9A962]/10 flex items-center justify-center">
+                    <Mail size={20} className="text-[#C9A962]" />
+                  </div>
+                  <div>
+                    <p className="font-display text-white/40 text-sm tracking-wider uppercase">Email</p>
+                    <p className="font-display text-white">info@aureliapainting.com.au</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-[#C9A962]/10 flex items-center justify-center">
+                    <MapPin size={20} className="text-[#C9A962]" />
+                  </div>
+                  <div>
+                    <p className="font-display text-white/40 text-sm tracking-wider uppercase">Service Area</p>
+                    <p className="font-display text-white">Sydney Wide</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <form className="bg-white/5 p-10 backdrop-blur-sm">
+                <div className="space-y-6">
+                  <div>
+                    <label className="font-display text-white/60 text-sm tracking-wider uppercase block mb-2">Name</label>
+                    <Input className="bg-white/10 border-white/10 text-white placeholder:text-white/30 h-12 font-display" placeholder="Your name" />
+                  </div>
+                  <div>
+                    <label className="font-display text-white/60 text-sm tracking-wider uppercase block mb-2">Email</label>
+                    <Input className="bg-white/10 border-white/10 text-white placeholder:text-white/30 h-12 font-display" placeholder="your@email.com" type="email" />
+                  </div>
+                  <div>
+                    <label className="font-display text-white/60 text-sm tracking-wider uppercase block mb-2">Phone</label>
+                    <Input className="bg-white/10 border-white/10 text-white placeholder:text-white/30 h-12 font-display" placeholder="Your phone number" type="tel" />
+                  </div>
+                  <div>
+                    <label className="font-display text-white/60 text-sm tracking-wider uppercase block mb-2">Project Details</label>
+                    <Textarea className="bg-white/10 border-white/10 text-white placeholder:text-white/30 min-h-32 font-display resize-none" placeholder="Tell us about your project..." />
+                  </div>
+                  <Button type="submit" className="w-full bg-[#C9A962] hover:bg-[#B89952] text-[#1A1A1A] font-display text-sm tracking-wider py-6 transition-all duration-300">
+                    Send Message
+                  </Button>
+                </div>
+              </form>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="py-16 bg-[#0D0D0D]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+            <a href="#home" className="font-serif text-2xl tracking-wide text-white">
+              <span className="font-light">AURELIA</span>
+              <span className="text-[#C9A962] ml-1">.</span>
+            </a>
+            
+            <div className="flex flex-wrap items-center justify-center gap-8">
+              {navItems.slice(1).map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="font-display text-xs tracking-widest uppercase text-white/40 hover:text-[#C9A962] transition-colors"
+                >
+                  {item.name}
+                </a>
+              ))}
+            </div>
+            
+            <p className="font-display text-white/30 text-sm">
+              © 2024 Aurelia Painting. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
